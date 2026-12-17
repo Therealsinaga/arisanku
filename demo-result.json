@@ -1,0 +1,35 @@
+{
+  "network": "stellar-testnet",
+  "ranAt": "2026-12-17T15:19:00.813Z",
+  "circle": "Arisan Keluarga (demo)",
+  "escrowPublicKey": "GABXVXUW5UP37U6Z7HEGGLFTYZ3SZI5LG57KP7ZMXQNQXSZ66W67E5PM",
+  "threshold": "3-of-4",
+  "members": [
+    {
+      "name": "Sari",
+      "publicKey": "GBMUGR6EDHUF6XVGEFQJJ57QOGN72YSSCHSPPGNRM3J7ZQSITPPY2AKW"
+    },
+    {
+      "name": "Budi",
+      "publicKey": "GB3GK7BCPK3JCAHXKYURNV6UGHX25BWYTEOTOPAEJWAGLCUCSF7GEV5T"
+    },
+    {
+      "name": "Dewi",
+      "publicKey": "GAWW7XM3D5MOX2F3SVSHOKK5BY4IKUYVEZWYTJ2HM2I2247B56ZU5OBR"
+    },
+    {
+      "name": "Agus",
+      "publicKey": "GD3M6HRAQKWUWL52VCIVJIRSRE4SFBZEVGJPNX5KO4R7AGKLV3QVPMME"
+    }
+  ],
+  "lockTx": "2178578930997d389891df95b3eff7ce0c3a9c7b95bad483284f9e6b22db6d32",
+  "contributionTxs": [
+    "718fdf3a5824eb563f36bd71108846ed69c197dfcc64d9d745a6ade568ee7f0d",
+    "8f687bd4676d2314a9a252e776632cbbffcf6e5203fc535d82b48d60b58400f5",
+    "6a31e638936197ef5e98ef4a814c5732c59375a4daf6f932f4c9744b838946a3",
+    "e244cb49801d3c489984b6eb7495a29adf93dbd1879a8f8c5834a025b45978cd"
+  ],
+  "soloPayoutRejected": true,
+  "payoutTx": "a7968c97707f4223f316451ba09025382e4ef25709a9b28107967f5700d170fc",
+  "winner": "Sari"
+}
