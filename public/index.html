@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ArisanKu — Trustless Arisan on Stellar</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="17" cy="4" r="4" fill="currentColor"/></svg>
+      <div>
+        <h1>ArisanKu</h1>
+        <p>Trustless arisan (rotating savings) on Stellar</p>
+      </div>
+    </div>
+    <span class="badge">Stellar TESTNET</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2>The organizer can never run away with the pot.</h2>
+    <p>
+      Arisan is Indonesia's beloved rotating savings circle: everyone contributes
+      every round, one member takes the whole pot, until everyone has won once.
+      Its one weakness is trust — the organizer holds all the money.
+      ArisanKu puts the pot in a Stellar escrow account locked behind
+      <strong>member-majority multisig</strong>: no single person, not even the
+      organizer, can move it. No smart contract, no custodian, fees under a cent.
+    </p>
+  </section>
+
+  <section class="card" id="setup-card">
+    <h3><span class="step">1</span> Create your circle</h3>
+    <label>Circle name
+      <input id="circle-name" value="Arisan Keluarga" maxlength="60" />
+    </label>
+    <label>Contribution per member, per round (XLM)
+      <input id="contribution" type="number" value="10" min="0.1" step="0.1" />
+    </label>
+    <label>Members (one name per line, 2–10)
+      <textarea id="members" rows="4">Sari
+Budi
+Dewi
+Agus</textarea>
+    </label>
+    <button id="create-btn" class="primary">Create circle &amp; lock escrow</button>
+    <p class="hint">Demo mode: member accounts are generated locally and funded free
+      by Friendbot. In production each member signs with their own wallet.</p>
+  </section>
+
+  <section class="card hidden" id="circle-card">
+    <h3><span class="step">2</span> <span id="circle-title"></span></h3>
+    <div class="escrow-box">
+      <div><span class="label">Escrow account</span>
+        <a id="escrow-link" target="_blank" rel="noreferrer"></a></div>
+      <div><span class="label">Lock</span> <span id="lock-info"></span></div>
+      <div><span class="label">Escrow balance</span> <strong id="escrow-balance">…</strong></div>
+      <div><span class="label">Lock transaction</span>
+        <a id="lock-tx" target="_blank" rel="noreferrer">view on explorer</a></div>
+    </div>
+
+    <h4 id="round-title"></h4>
+    <div id="rotation" class="rotation"></div>
+    <table>
+      <thead><tr><th>Member</th><th>Balance (XLM)</th><th>This round</th><th></th></tr></thead>
+      <tbody id="member-rows"></tbody>
+    </table>
+
+    <div class="actions">
+      <button id="contribute-all-btn" class="primary">Everyone contributes</button>
+      <button id="solo-btn" class="danger">Try: one member drains the pot alone</button>
+      <button id="payout-btn" class="primary" disabled>Pay winner (majority signatures)</button>
+      <button id="next-round-btn" class="hidden">Start next round</button>
+    </div>
+    <p class="hint" id="solo-hint">The red button is the security proof: the network itself rejects it.</p>
+  </section>
+
+  <section class="card hidden" id="log-card">
+    <h3>Activity</h3>
+    <ul id="log"></ul>
+  </section>
+
+  <footer>
+    Built for Stellar Hacks: Full Orbit · Testnet only — demo keys hold no real value ·
+    <a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noreferrer">stellar.expert testnet explorer</a>
+  </footer>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
